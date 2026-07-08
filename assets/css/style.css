@@ -1,0 +1,754 @@
+/* ===== base ===== */
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #e8eef2;
+}
+body {
+  font-family: 'Zen Maru Gothic', sans-serif;
+  color: #3d4b55;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: #2f6f9e; text-decoration: none; }
+a:hover { color: #1f5a86; }
+
+img { display: block; max-width: 100%; }
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes drift {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(10px); }
+}
+
+.lp {
+  max-width: 600px;
+  margin: 0 auto;
+  background: #fbf9f4;
+  box-shadow: 0 0 40px rgba(50, 80, 100, .15);
+  overflow: hidden;
+}
+
+/* scroll-reveal (JS toggles .is-visible) */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity .9s ease, transform .9s cubic-bezier(.22, 1, .36, 1);
+}
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ===== HERO ===== */
+.hero {
+  position: relative;
+  height: 820px;
+  overflow: hidden;
+}
+.hero__bg {
+  position: absolute;
+  inset: 0;
+}
+.hero__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+}
+.hero__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .55) 0%, rgba(255, 255, 255, 0) 45%, rgba(251, 249, 244, 0) 78%, rgba(251, 249, 244, 1) 100%);
+  pointer-events: none;
+}
+.hero__header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px;
+  pointer-events: none;
+}
+.hero__brand {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.hero__brand-tag {
+  font-family: 'Zen Kurenaido', sans-serif;
+  font-size: 11px;
+  color: #2f6f9e;
+  letter-spacing: .14em;
+}
+.hero__brand-name {
+  font-size: 19px;
+  font-weight: 700;
+  color: #2b4a5e;
+  letter-spacing: .1em;
+}
+.hero__brand-en {
+  font-size: 8px;
+  letter-spacing: .32em;
+  color: #6b8296;
+}
+.hero__cta {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #5f93b4;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  padding: 10px 18px;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(47, 111, 158, .3);
+}
+.hero__birds {
+  position: relative;
+  width: 110px;
+  margin: 26px 0 0 32px;
+  animation: drift 7s ease-in-out infinite;
+}
+.hero__headline {
+  position: relative;
+  padding: 8px 30px 0;
+}
+.hero__headline h1 {
+  margin: 0;
+  font-family: 'Zen Maru Gothic', sans-serif;
+  font-weight: 400;
+  font-size: 45px;
+  line-height: 1.5;
+  letter-spacing: .1em;
+  color: #2f6f9e;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .7);
+}
+.hero__headline p {
+  margin: 30px 0 0;
+  font-size: 14.5px;
+  line-height: 2.3;
+  letter-spacing: .1em;
+  color: #3d4b55;
+}
+.hero__scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 118px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  animation: floaty 2.6s ease-in-out infinite;
+  pointer-events: none;
+}
+.hero__scroll-cue span:first-child {
+  font-size: 10px;
+  letter-spacing: .3em;
+  color: #2f6f9e;
+  background: rgba(255, 255, 255, .7);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.hero__scroll-cue span:last-child {
+  width: 1.5px;
+  height: 34px;
+  background: #2f6f9e;
+  display: block;
+}
+.hero__wave {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 70px;
+  display: block;
+}
+
+/* ===== 4 VALUES ===== */
+.values {
+  padding: 14px 22px 56px;
+  background: #fbf9f4;
+}
+.values__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 26px 18px;
+}
+.values__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+.values__item svg {
+  width: 44px;
+  height: 44px;
+}
+.values__item span {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  color: #2f6f9e;
+  line-height: 1.8;
+}
+
+/* ===== MESSAGE ===== */
+.message {
+  position: relative;
+  background: #f5f1e8;
+  padding: 70px 30px 60px;
+}
+.message__deco-l {
+  position: absolute;
+  top: 26px;
+  left: 22px;
+  width: 84px;
+  opacity: .7;
+}
+.message__deco-r {
+  position: absolute;
+  top: 40px;
+  right: 26px;
+  width: 70px;
+  opacity: .7;
+}
+.message h2 {
+  margin: 0;
+  text-align: center;
+  font-family: 'Zen Maru Gothic', sans-serif;
+  font-weight: 500;
+  font-size: 31px;
+  line-height: 1.9;
+  letter-spacing: .08em;
+  color: #2f6f9e;
+}
+.message__divider {
+  display: block;
+  width: 90px;
+  margin: 16px auto 0;
+}
+.message__body {
+  margin: 42px 0 0;
+  text-align: center;
+  font-size: 14.5px;
+  line-height: 2.6;
+  letter-spacing: .1em;
+  color: #4a5a64;
+}
+.message__cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 44px 20px;
+  margin-top: 64px;
+}
+.message__card img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 60px;
+}
+.message__card h3 {
+  margin: 16px 0 8px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  color: #2f6f9e;
+}
+.message__card p {
+  margin: 0;
+  text-align: center;
+  font-size: 11.5px;
+  line-height: 2;
+  letter-spacing: .05em;
+  color: #5a6a74;
+}
+.message__boat {
+  display: block;
+  width: 52px;
+  margin: 56px 8px 0 auto;
+  opacity: .8;
+}
+
+/* ===== MYHOME ===== */
+.myhome {
+  position: relative;
+  background: #fbf9f4;
+  padding: 76px 30px 70px;
+}
+.myhome__eyebrow {
+  margin: 0;
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: .28em;
+  color: #8a9aa6;
+}
+.myhome h2 {
+  margin: 14px 0 0;
+  text-align: center;
+  font-family: 'Zen Maru Gothic', sans-serif;
+  font-weight: 500;
+  font-size: 29px;
+  line-height: 1.95;
+  letter-spacing: .06em;
+  color: #2f6f9e;
+}
+.myhome__body {
+  margin: 36px 0 0;
+  text-align: center;
+  font-size: 14px;
+  line-height: 2.5;
+  letter-spacing: .08em;
+  color: #4a5a64;
+}
+.myhome__body strong { color: #2f6f9e; }
+
+.pricecard {
+  margin-top: 44px;
+  background: #fff;
+  border-radius: 20px;
+  padding: 28px 24px 20px;
+  box-shadow: 0 6px 24px rgba(60, 90, 110, .08);
+}
+.pricecard > p {
+  margin: 0 0 22px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  color: #3d4b55;
+}
+.pricecard__rows {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.pricecard__label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: #5a6a74;
+  margin-bottom: 6px;
+}
+.pricecard__label--strong {
+  font-weight: 700;
+  color: #2f6f9e;
+}
+.pricecard__track {
+  height: 14px;
+  background: #edf2f5;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.pricecard__bar {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  transition: width 1.4s cubic-bezier(.22, 1, .36, 1);
+}
+.pricecard__bar--okayama { background: #b8cdda; }
+.pricecard__bar--kurashiki { background: #8fb4cc; transition-delay: .2s; }
+.pricecard__bar--setouchi { background: linear-gradient(90deg, #5f93b4, #2f6f9e); transition-delay: .4s; }
+.pricecard__note {
+  margin: 18px 0 0;
+  font-size: 9.5px;
+  line-height: 1.8;
+  color: #98a6b0;
+  text-align: center;
+}
+
+.myhome__photo {
+  margin-top: 36px;
+}
+.myhome__photo img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  border-radius: 24px;
+}
+.myhome__caption {
+  margin: 14px 4px 0;
+  font-family: 'Zen Kurenaido', sans-serif;
+  font-size: 15px;
+  letter-spacing: .1em;
+  color: #2f6f9e;
+  text-align: right;
+}
+
+/* ===== NUMBERS ===== */
+.numbers {
+  position: relative;
+  background: #e7f0f6;
+  padding: 0 0 70px;
+}
+.numbers__wave {
+  display: block;
+  width: 100%;
+  height: 60px;
+}
+.numbers__inner {
+  padding: 44px 30px 0;
+}
+.numbers__eyebrow {
+  margin: 0;
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: .28em;
+  color: #7c94a4;
+}
+.numbers h2 {
+  margin: 14px 0 0;
+  text-align: center;
+  font-family: 'Zen Maru Gothic', sans-serif;
+  font-weight: 500;
+  font-size: 30px;
+  letter-spacing: .1em;
+  color: #2f6f9e;
+}
+.numbers__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  margin-top: 44px;
+}
+.statcard {
+  background: #fff;
+  border-radius: 20px;
+  padding: 22px 16px;
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(60, 90, 110, .07);
+}
+.statcard--wide {
+  grid-column: 1 / -1;
+  padding: 26px 22px;
+}
+.statcard__label {
+  margin: 0;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  color: #5a6a74;
+}
+.statcard--wide .statcard__label {
+  font-size: 12.5px;
+  letter-spacing: .1em;
+}
+.statcard__value {
+  margin: 6px 0 0;
+  color: #2f6f9e;
+}
+.statcard--wide .statcard__value {
+  margin: 8px 0 0;
+}
+.statcard__value .unit-pre { font-size: 13px; }
+.statcard--wide .statcard__value .unit-pre { font-size: 15px; }
+.statcard__value .num {
+  font-size: 42px;
+  font-weight: 700;
+  font-family: 'Zen Maru Gothic', sans-serif;
+}
+.statcard--wide .statcard__value .num { font-size: 56px; letter-spacing: .02em; }
+.statcard__value .unit { font-size: 16px; font-weight: 700; }
+.statcard--wide .statcard__value .unit { font-size: 22px; }
+.statcard__value .plus { font-size: 18px; font-weight: 700; }
+.statcard__sub {
+  margin: 6px 0 0;
+  font-size: 9.5px;
+  color: #7c8a94;
+}
+.statcard--wide .statcard__sub {
+  margin: 10px 0 0;
+  font-size: 11px;
+  line-height: 1.9;
+  color: #7c8a94;
+}
+.statcard--wide .statcard__sub strong {
+  color: #2f6f9e;
+  font-size: 13px;
+}
+.numbers__footnote {
+  margin: 20px 4px 0;
+  font-size: 9.5px;
+  line-height: 1.9;
+  color: #8a9aa6;
+  text-align: center;
+}
+
+/* ===== KOSODATE ===== */
+.kosodate {
+  background: #fbf9f4;
+  padding: 70px 30px 66px;
+}
+.kosodate__eyebrow {
+  margin: 0;
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: .28em;
+  color: #8a9aa6;
+}
+.kosodate h2 {
+  margin: 14px 0 0;
+  text-align: center;
+  font-family: 'Zen Maru Gothic', sans-serif;
+  font-weight: 500;
+  font-size: 29px;
+  line-height: 1.9;
+  letter-spacing: .08em;
+  color: #2f6f9e;
+}
+.kosodate__list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 44px;
+}
+.kosodate__row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #fff;
+  border-radius: 16px;
+  padding: 16px 18px;
+  box-shadow: 0 4px 16px rgba(60, 90, 110, .06);
+  transition: opacity .8s ease, transform .8s cubic-bezier(.22, 1, .36, 1);
+}
+.kosodate__icon {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Zen Kurenaido', sans-serif;
+  font-size: 15px;
+}
+.kosodate__icon--blue { background: #e7f0f6; color: #2f6f9e; }
+.kosodate__icon--green { background: #eef3e4; color: #6d8a4e; }
+.kosodate__row h3 {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #3d4b55;
+}
+.kosodate__row p {
+  margin: 3px 0 0;
+  font-size: 11px;
+  line-height: 1.8;
+  color: #7c8a94;
+}
+.kosodate__photo {
+  margin-top: 40px;
+}
+.kosodate__photo img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 60px;
+}
+
+/* ===== VOICES ===== */
+.voices {
+  position: relative;
+  background: #f5f1e8;
+  padding: 70px 26px 66px;
+}
+.voices__deco {
+  position: absolute;
+  top: 28px;
+  right: 24px;
+  width: 76px;
+  opacity: .7;
+}
+.voices__eyebrow {
+  margin: 0;
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: .28em;
+  color: #8a9aa6;
+}
+.voices h2 {
+  margin: 14px 0 0;
+  text-align: center;
+  font-family: 'Zen Maru Gothic', sans-serif;
+  font-weight: 500;
+  font-size: 29px;
+  line-height: 1.9;
+  letter-spacing: .08em;
+  color: #2f6f9e;
+}
+.voices__list {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin-top: 44px;
+}
+.voicecard {
+  background: #fff;
+  border-radius: 20px;
+  padding: 26px 24px 22px;
+  box-shadow: 0 6px 20px rgba(60, 90, 110, .07);
+}
+.voicecard__quote {
+  margin: 0;
+  font-family: 'Zen Kurenaido', sans-serif;
+  font-size: 18px;
+  line-height: 2;
+  letter-spacing: .06em;
+  color: #2f6f9e;
+}
+.voicecard__body {
+  margin: 14px 0 0;
+  font-size: 12.5px;
+  line-height: 2.1;
+  letter-spacing: .04em;
+  color: #5a6a74;
+}
+.voicecard__meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px dashed #dfe6ea;
+}
+.voicecard__avatar {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+.voicecard__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.voicecard__name {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: #3d4b55;
+}
+.voicecard__tag {
+  margin: 2px 0 0;
+  font-size: 10.5px;
+  color: #8a9aa6;
+}
+.voices__footnote {
+  margin: 18px 4px 0;
+  font-size: 9.5px;
+  color: #98a6b0;
+  text-align: center;
+}
+
+/* ===== CTA ===== */
+.cta {
+  position: relative;
+  background: #35708e;
+  padding: 0 0 56px;
+}
+.cta__wave {
+  display: block;
+  width: 100%;
+  height: 60px;
+}
+.cta__inner {
+  padding: 44px 30px 0;
+}
+.cta h2 {
+  margin: 0;
+  text-align: center;
+  font-family: 'Zen Maru Gothic', sans-serif;
+  font-weight: 500;
+  font-size: 30px;
+  line-height: 1.9;
+  letter-spacing: .08em;
+  color: #fff;
+}
+.cta__trial {
+  margin-top: 36px;
+  background: rgba(255, 255, 255, .1);
+  border: 1px solid #FFFFFF38;
+  border-radius: 18px;
+  padding: 24px 22px;
+}
+.cta__trial-title {
+  margin: 0;
+  text-align: center;
+  font-family: 'Zen Kurenaido', sans-serif;
+  font-size: 17px;
+  letter-spacing: .1em;
+  color: #cfe4f0;
+}
+.cta__trial-body {
+  margin: 12px 0 0;
+  font-size: 12.5px;
+  line-height: 2.1;
+  letter-spacing: .05em;
+  color: #e6f0f6;
+  text-align: center;
+}
+.cta__action {
+  margin-top: 36px;
+  text-align: center;
+}
+.cta__line-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 340px;
+  box-sizing: border-box;
+  background: #06C755;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  padding: 20px 20px;
+  border-radius: 999px;
+  box-shadow: 0 10px 28px rgba(0, 40, 20, .35);
+}
+.cta__line-btn svg { width: 22px; height: 22px; flex: none; }
+.cta__line-btn:hover { color: #fff; }
+.cta__note {
+  margin: 16px 0 0;
+  font-size: 11px;
+  line-height: 1.9;
+  letter-spacing: .08em;
+  color: #bcd8e8;
+}
+.cta__footer {
+  margin-top: 52px;
+  text-align: center;
+  border-top: 1px solid rgba(255, 255, 255, .2);
+  padding-top: 28px;
+}
+.cta__footer-tag {
+  margin: 0;
+  font-family: 'Zen Kurenaido', sans-serif;
+  font-size: 12px;
+  letter-spacing: .14em;
+  color: #bcd8e8;
+}
+.cta__footer-name {
+  margin: 6px 0 0;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  color: #fff;
+}
+.cta__footer-en {
+  margin: 4px 0 0;
+  font-size: 8px;
+  letter-spacing: .3em;
+  color: #9dbecf;
+}
